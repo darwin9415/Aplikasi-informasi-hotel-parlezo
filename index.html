@@ -182,6 +182,16 @@ main .ik{stroke:#8a5f14}
 @keyframes form-naik{from{opacity:0;transform:translateY(60px) scale(.92)}}
 @keyframes redup{from{opacity:0}}
 @keyframes isi-naik{from{opacity:0;transform:translateY(12px)}}
+
+/* Pertanyaan sebagai tombol */
+.faq{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:10px;max-height:48vh;padding:14px 0 8px}
+.faq button{flex:0 1 auto;min-height:44px;padding:10px 16px;border:1px solid #dcc38d;border-radius:999px;background:linear-gradient(160deg,#fffaf0,#f4e6cc);color:#0f3b2f;font-size:14px;font-weight:650;text-align:center;box-shadow:0 3px 0 #d3ad6a}
+.faq button:active{transform:translateY(3px);box-shadow:none}
+.faq button:last-child{flex-basis:100%;background:#0f3b2f;color:#fff;border-color:#0f3b2f;box-shadow:0 3px 0 #d3ad6a}
+
+.b.ketik{display:flex;gap:6px;align-items:center;min-height:44px;padding:12px 16px}
+.ketik i{width:9px;height:9px;border-radius:50%;background:#b8955a;animation:titik .8s ease-in-out infinite}.ketik i:nth-child(2){animation-delay:.13s}.ketik i:nth-child(3){animation-delay:.26s}
+@keyframes titik{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-6px)}}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap">
 </head>
@@ -358,7 +368,7 @@ const FAQ=[
   a:["Kartu Visa dan Mastercard, serta tunai.","Visa and Mastercard, and cash.","Visa、Mastercard 及现金。","Visa, Mastercard e dinheiro.","Visa, Mastercard et espèces.","فيزا وماستركارد ونقداً."]}
 ];
 function bubble(text,who){const d=document.createElement("div");d.className="b "+who;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
-function answer(i){bubble(FAQ[i].q[li],"me");bubble(FAQ[i].a[li],"bot");log.scrollTop=log.scrollHeight}
+function answer(i){if(log.querySelector(".ketik"))return;bubble(FAQ[i].q[li],"me");const w=bubble("","bot ketik");w.setAttribute("aria-label","…");w.innerHTML="<i></i><i></i><i></i>";log.scrollTop=log.scrollHeight;setTimeout(()=>{if(!w.isConnected)return;w.remove();bubble(FAQ[i].a[li],"bot")},1000)}
 function renderFaq(){const items=FAQ.map((it,i)=>{const b=mk("button","",it.q[li]);b.type="button";b.onclick=()=>answer(i);return b});const act=mk("button","",AKSI[li]);act.type="button";act.onclick=()=>bukaForm("","Lainnya");faqEl.replaceChildren(...items,act)}
 function resetChat(){log.replaceChildren();bubble(GREET[li],"bot");renderFaq()}
 function waURL(keperluan){return "https://wa.me/6281220201866?text="+encodeURIComponent(["Halo Parlezo Hotel,","","Nama: "+$("#wnama").value.trim(),"Nomor kamar: "+$("#wkamar").value.trim(),"Keperluan/pertanyaan: "+(keperluan||""),"","Terima kasih."].join("\n"))}
