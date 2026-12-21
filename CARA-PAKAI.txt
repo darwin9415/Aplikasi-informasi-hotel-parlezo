@@ -1,0 +1,35 @@
+CARA MEMASUKKAN KE REPOSITORI
+=============================
+
+1. Buka repo: https://github.com/darwin9415/Aplikasi-informasi-hotel-parlezo
+
+2. Upload / replace file berikut di root repo:
+   - index.html          (versi profesional, ganti yang lama)
+   - README.md
+   - LICENSE
+   - manifest.webmanifest
+
+3. Folder assets/ boleh dikosongkan dulu.
+   Nanti bisa diisi icon-192.png dan icon-512.png untuk PWA
+   (ukuran 192x192 dan 512x512, latar hijau #0b2b24).
+
+4. Commit & push ke branch main.
+
+5. Pastikan GitHub Pages aktif:
+   Settings → Pages → Source: Deploy from a branch → main / (root)
+
+6. Tunggu 1–2 menit, lalu buka:
+   https://darwin9415.github.io/Aplikasi-informasi-hotel-parlezo/
+   Hard-refresh (Ctrl+Shift+R) jika cache lama masih muncul.
+
+PERUBAHAN DI VERSI INI
+----------------------
+✓ Meta Open Graph + Twitter Card (bagus saat di-share)
+✓ Manifest PWA (bisa "Add to Home Screen")
+✓ Animasi & hover lebih halus (tile, chat, tombol)
+✓ Password Wi-Fi tidak lagi ditampilkan di aplikasi
+  (diganti instruksi: tanya resepsionis / kartu kamar)
+✓ README + LICENSE profesional
+✓ Theme-color menyesuaikan light/dark mode
+
+Tidak mengubah alur fitur yang sudah ada.
