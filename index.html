@@ -189,6 +189,7 @@ header{padding-inline:max(12px,calc((100% - 860px)/2))}
     <label>Keperluan<select id="fjenis" required><option value="">Pilih keperluan</option><option>Perlengkapan tambahan (handuk, air minum, dll.)</option><option>Bersihkan kamar</option><option>Pindah kamar</option><option>Laporan kerusakan atau keluhan</option><option>Pesan makanan atau minuman</option><option>Laundry</option><option>Late check-out</option><option>Antar-jemput bandara</option><option>Lainnya</option></select></label>
     <label>Keterangan<textarea id="ftanya" rows="3" required placeholder="Contoh: minta tambahan 2 handuk"></textarea></label>
     <label>Jam yang diinginkan (opsional)<input id="fjam" type="time"></label>
+    <button type="button" id="fchat" style="width:100%;margin-bottom:9px">Kirim lewat Chat Hotel</button>
     <div class="fdua"><button type="button" id="fbatal">Batal</button><button type="button" id="fkirim">Kirim ke WhatsApp</button></div>
   </form>
 </dialog>
@@ -393,6 +394,40 @@ document.querySelectorAll("#fjenis option").forEach(o=>o.value=o.value);
 function setLang(c){li=Math.max(0,L.indexOf(c));document.documentElement.lang=L[li];document.documentElement.dir=L[li]==="ar"?"rtl":"ltr";$("#lang").value=L[li];node(document.body);try{localStorage.setItem("bahasa",L[li])}catch(e){}}
 new MutationObserver(ms=>ms.forEach(m=>m.type==="characterData"?node(m.target):m.addedNodes.forEach(node))).observe(document.body,{subtree:true,childList:true,characterData:true});
 $("#lang").onchange=e=>setLang(e.target.value);let awal="id";try{awal=localStorage.getItem("bahasa")||"id"}catch(e){}setLang(awal);
+</script>
+<script>
+/* Tawk.to live chat: pesan tamu masuk ke dashboard front office (desktop/HP) */
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+Tawk_API.customStyle={visibility:{desktop:{position:'br',xOffset:20,yOffset:20},mobile:{position:'br',xOffset:12,yOffset:84}}};
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b29267729c82e44544cdbb3/default';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+(function(){
+const q=id=>document.querySelector(id);
+const tombol=q("#fchat");if(!tombol)return;
+tombol.onclick=()=>{
+  const f=q("#fform");if(!f.reportValidity())return;
+  const v=id=>q(id).value.trim();
+  const nama=v("#fnama"),kamar=v("#fno"),jenis=v("#fjenis"),ket=v("#ftanya"),jam=v("#fjam");
+  const bahasa=q("#lang").selectedOptions[0].text;
+  const teks=["Nama: "+nama,"Nomor kamar: "+kamar,...(typeof kamarDipilih!=="undefined"&&kamarDipilih?["Tipe kamar: "+kamarDipilih]:[]),"Keperluan: "+jenis,"Keterangan: "+ket,"Jam yang diinginkan: "+(jam||"-"),"Bahasa tamu: "+bahasa].join("\n");
+  q("#wnama").value=nama;q("#wkamar").value=kamar;
+  try{
+    if(Tawk_API.setAttributes)Tawk_API.setAttributes({name:nama,room:kamar,language:bahasa},function(){});
+    if(Tawk_API.addEvent)Tawk_API.addEvent("permintaan-tamu",{kamar:kamar,keperluan:jenis,keterangan:ket,jam:jam||"-",bahasa:bahasa},function(){});
+  }catch(e){}
+  const buka=()=>{try{Tawk_API.maximize()}catch(e){}};
+  const info="Teks permintaan sudah disalin. Tempel (paste) di kolom chat lalu kirim.";
+  const selesai=ok=>{q("#formDialog").close();buka();if(ok)setTimeout(()=>alert(tr(info)),400)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(teks).then(()=>selesai(true),()=>selesai(false))}else selesai(false);
+};
+if(typeof D!=="undefined"){Object.assign(D,{"Kirim lewat Chat Hotel":["Send via Hotel Chat","通过酒店在线聊天发送","Enviar pelo chat do hotel","Envoyer par le chat de l'hôtel","إرسال عبر دردشة الفندق"],"Teks permintaan sudah disalin. Tempel (paste) di kolom chat lalu kirim.":["Your request text has been copied. Paste it into the chat box and send.","请求内容已复制，请粘贴到聊天框并发送。","O texto do pedido foi copiado. Cole na caixa de chat e envie.","Le texte de votre demande a été copié. Collez-le dans le chat et envoyez-le.","تم نسخ نص الطلب. الصقه في مربع الدردشة ثم أرسله."]});setLang(L[li]);}
+})();
 </script>
 </body>
 </html>
