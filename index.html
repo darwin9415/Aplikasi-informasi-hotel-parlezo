@@ -27,8 +27,8 @@ header p{margin:3px 0 0;color:#d9d2bd;font-size:9px;letter-spacing:.1em;text-tra
 #lang{background:transparent;color:#f6e7c4;border:1px solid var(--gold);border-radius:99px;padding:7px 8px;font-size:13px;max-width:104px}#lang option{color:#14231f;background:#fff}
 /* Navigasi bawah */
 nav{display:none}
-#bar{flex:none;display:grid;grid-template-columns:repeat(3,1fr);padding:6px 8px;background:linear-gradient(#0f3b2f,#0a2a22);border-radius:22px 22px 0 0;box-shadow:0 -8px 24px -12px rgba(0,0,0,.45)}
-#bar button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px;border:0;background:none;color:#b9c4bb;font-size:12px}#bar button span{font-size:22px;line-height:1}#bar button[aria-current="true"]{color:#d6b773;font-weight:650}
+#bar{flex:none;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px;background:linear-gradient(#0f3b2f,#0a2a22);border-radius:22px 22px 0 0;box-shadow:0 -8px 24px -12px rgba(0,0,0,.45)}
+#bar button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px;border:0;background:none;color:#b9c4bb;font-size:12px}#bar button span{font-size:22px;line-height:1;position:relative}#bar button.baru span::after{content:"";position:absolute;top:-2px;right:-6px;width:10px;height:10px;border-radius:50%;background:#e5484d;border:2px solid #0f3b2f}#bar button[aria-current="true"]{color:#d6b773;font-weight:650}
 /* Isi */
 main{flex:1;min-height:0;display:flex;flex-direction:column}
 .pane{display:none;flex:1;min-height:0;overflow-y:auto;padding:16px 18px 20px}.pane.on{display:block}#chat.on{display:flex;flex-direction:column}
@@ -180,7 +180,7 @@ header{padding-inline:max(12px,calc((100% - 860px)/2))}
   <section class="pane" id="kon" role="tabpanel" aria-labelledby="tab-kon" tabindex="0"></section>
   <section class="pane" id="staf" role="tabpanel" aria-labelledby="tab-staf" tabindex="0"></section>
 </main>
-<footer id="bar"><button type="button" data-go="home"><span>🏠</span>Beranda</button><button type="button" data-go="chat"><span>💬</span>Chat</button><button type="button" data-go="tent"><span>ℹ️</span>Tentang</button></footer>
+<footer id="bar"><button type="button" data-go="home"><span>🏠</span>Beranda</button><button type="button" data-go="chat"><span>💬</span>Chat</button><button type="button" data-go="tent"><span>ℹ️</span>Tentang</button><button type="button" id="barlive"><span>🛎️</span>Resepsionis</button></footer>
 <dialog id="formDialog" aria-labelledby="fjudul">
   <h2 id="fjudul">Permintaan tamu</h2><p id="fkamar"></p>
   <form id="fform">
@@ -398,6 +398,10 @@ $("#lang").onchange=e=>setLang(e.target.value);let awal="id";try{awal=localStora
 <script>
 /* Tawk.to live chat: pesan tamu masuk ke dashboard front office (desktop/HP) */
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+Tawk_API.onLoad=function(){Tawk_API.hideWidget();};
+Tawk_API.onChatMinimized=function(){Tawk_API.hideWidget();};
+Tawk_API.onChatMaximized=function(){var t=document.getElementById("barlive");if(t)t.classList.remove("baru");};
+Tawk_API.onChatMessageAgent=function(){var t=document.getElementById("barlive");if(t)t.classList.add("baru");};
 Tawk_API.customStyle={visibility:{desktop:{position:'br',xOffset:20,yOffset:20},mobile:{position:'br',xOffset:12,yOffset:84}}};
 (function(){
 var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
@@ -409,6 +413,9 @@ s0.parentNode.insertBefore(s1,s0);
 })();
 (function(){
 const q=id=>document.querySelector(id);
+function bukaChatHotel(){try{Tawk_API.showWidget();Tawk_API.maximize()}catch(e){}}
+window.bukaChatHotel=bukaChatHotel;
+const bl=q("#barlive");if(bl)bl.onclick=bukaChatHotel;
 const tombol=q("#fchat");if(!tombol)return;
 tombol.onclick=()=>{
   const f=q("#fform");if(!f.reportValidity())return;
@@ -421,12 +428,12 @@ tombol.onclick=()=>{
     if(Tawk_API.setAttributes)Tawk_API.setAttributes({name:nama,room:kamar,language:bahasa},function(){});
     if(Tawk_API.addEvent)Tawk_API.addEvent("permintaan-tamu",{kamar:kamar,keperluan:jenis,keterangan:ket,jam:jam||"-",bahasa:bahasa},function(){});
   }catch(e){}
-  const buka=()=>{try{Tawk_API.maximize()}catch(e){}};
+  const buka=bukaChatHotel;
   const info="Teks permintaan sudah disalin. Tempel (paste) di kolom chat lalu kirim.";
   const selesai=ok=>{q("#formDialog").close();buka();if(ok)setTimeout(()=>alert(tr(info)),400)};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(teks).then(()=>selesai(true),()=>selesai(false))}else selesai(false);
 };
-if(typeof D!=="undefined"){Object.assign(D,{"Kirim lewat Chat Hotel":["Send via Hotel Chat","通过酒店在线聊天发送","Enviar pelo chat do hotel","Envoyer par le chat de l'hôtel","إرسال عبر دردشة الفندق"],"Teks permintaan sudah disalin. Tempel (paste) di kolom chat lalu kirim.":["Your request text has been copied. Paste it into the chat box and send.","请求内容已复制，请粘贴到聊天框并发送。","O texto do pedido foi copiado. Cole na caixa de chat e envie.","Le texte de votre demande a été copié. Collez-le dans le chat et envoyez-le.","تم نسخ نص الطلب. الصقه في مربع الدردشة ثم أرسله."]});setLang(L[li]);}
+if(typeof D!=="undefined"){Object.assign(D,{"Resepsionis":["Reception","前台","Recepção","Réception","الاستقبال"],"Kirim lewat Chat Hotel":["Send via Hotel Chat","通过酒店在线聊天发送","Enviar pelo chat do hotel","Envoyer par le chat de l'hôtel","إرسال عبر دردشة الفندق"],"Teks permintaan sudah disalin. Tempel (paste) di kolom chat lalu kirim.":["Your request text has been copied. Paste it into the chat box and send.","请求内容已复制，请粘贴到聊天框并发送。","O texto do pedido foi copiado. Cole na caixa de chat e envie.","Le texte de votre demande a été copié. Collez-le dans le chat et envoyez-le.","تم نسخ نص الطلب. الصقه في مربع الدردشة ثم أرسله."]});setLang(L[li]);}
 })();
 </script>
 </body>
