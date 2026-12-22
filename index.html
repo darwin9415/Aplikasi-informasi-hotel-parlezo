@@ -554,7 +554,7 @@ function teks(){
 }
 g("bbwa").onclick=()=>{const t=teks();if(t)window.open("https://wa.me/6281220201866?text="+encodeURIComponent(t),"_blank","noopener")};
 g("bbchat").onclick=()=>{const t=teks();if(!t)return;const buka=ok=>{if(ok)g("bbtotal").textContent="📋 ✓ Paste → Chat Hotel";window.bukaChatHotel&&window.bukaChatHotel()};navigator.clipboard?navigator.clipboard.writeText(t).then(()=>buka(true),()=>prompt("Chat Hotel",t)):prompt("Chat Hotel",t)};
-const b=mk("button","tile");b.type="button";b.append(mk("span","","🥡"),document.createTextNode("Breakfast Box"));b.onclick=()=>activateTab(g("tab-bfast"));g("tiles").append(b);
+const b=mk("button","tile");b.type="button";b.append(mk("span","","🥡"),document.createTextNode("Breakfast Box"));b.onclick=()=>go("bfast");g("tiles").append(b);
 node(g("bfast"));
 })();
 </script>
