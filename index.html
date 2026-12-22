@@ -207,6 +207,7 @@ main .ik{stroke:#8a5f14}
 <nav role="tablist" aria-label="Menu Parlezo Hotel">
   <button role="tab" id="tab-home" aria-controls="home" data-t="home" aria-selected="true">Beranda</button>
   <button role="tab" id="tab-chat" aria-controls="chat" data-t="chat" aria-selected="false">Tanya asisten</button>
+  <button role="tab" id="tab-bfast" aria-controls="bfast" data-t="bfast" aria-selected="false">Breakfast Box</button>
   <button role="tab" id="tab-kam" aria-controls="kam" data-t="kam" aria-selected="false">Kamar</button>
   <button role="tab" id="tab-fas" aria-controls="fas" data-t="fas" aria-selected="false">Fasilitas</button>
   <button role="tab" id="tab-info" aria-controls="info" data-t="info" aria-selected="false">Informasi</button>
@@ -223,6 +224,21 @@ main .ik{stroke:#8a5f14}
       <div class="tamu" hidden><input id="wnama" placeholder="Nama Anda" aria-label="Nama Anda" autocomplete="name"><input id="wkamar" placeholder="No. kamar" aria-label="Nomor kamar" inputmode="numeric"></div>
     </div>
   </section>
+  <section class="pane" id="bfast" role="tabpanel" aria-labelledby="tab-bfast" tabindex="0">
+<div class="card"><h2>Breakfast Box</h2><p>Berangkat pagi dan tidak sempat sarapan di restoran? Pesan sarapan untuk dibawa.</p><p>1 orang hanya bisa memilih 1 menu. Maksimal 5 orang per pesanan.</p><p>Semua menu sudah termasuk air mineral.</p></div>
+<form id="bbform">
+<div class="card bbgrid">
+<label><span>Nama</span><input id="bbnama" required autocomplete="name"></label>
+<label><span>Nomor kamar</span><input id="bbkamar" required inputmode="numeric"></label>
+<label><span>Tanggal ambil</span><input id="bbtgl" type="date" required></label>
+<label><span>Jam ambil</span><input id="bbjam" type="time" required></label>
+<label><span>Jumlah orang</span><input id="bbpax" type="number" min="1" max="5" value="1" required readonly></label>
+</div>
+<div class="card"><h2>Menu Indonesia</h2><div id="bbid"></div></div>
+<div class="card"><h2>Menu Western</h2><div id="bbwest"></div></div>
+<div class="card bbkirim"><p id="bbtotal" role="status"></p><button type="button" id="bbwa">Kirim ke WhatsApp</button><button type="button" id="bbchat">Kirim lewat Chat Hotel</button></div>
+</form>
+</section>
   <section class="pane" id="bantu" role="tabpanel" aria-labelledby="tab-bantu" tabindex="0"></section>
   <section class="pane" id="info" role="tabpanel" aria-labelledby="tab-info" tabindex="0"></section>
   <section class="pane" id="kam" role="tabpanel" aria-labelledby="tab-kam" tabindex="0"></section>
@@ -498,6 +514,49 @@ const R=[[/check-?in/i,'masuk'],[/check-?out/i,'keluar'],[/dilarang|durian/i,'la
 const svg=k=>{const n='http://www.w3.org/2000/svg',e=document.createElementNS(n,'svg'),p=document.createElementNS(n,'path');e.setAttribute('class','ik');e.setAttribute('viewBox','0 0 24 24');e.setAttribute('aria-hidden','true');p.setAttribute('d',I[k]);e.appendChild(p);return e};
 const pasang=()=>{document.querySelectorAll('main .card h2,main dt,main .acc summary,main .menu button,main .ftile b,main .room-copy h2').forEach(el=>{const host=el.closest('.ftile')||el;if(host.querySelector('.ik'))return;const t=[...el.childNodes].find(n=>n.nodeType===3&&n.nodeValue.trim())||el.firstChild;const teks=(t&&(t._o||t.textContent))||'';const k=(R.find(r=>r[0].test(teks))||[0,'info'])[1];const old=host.matches('.ftile')&&host.querySelector('span');if(old)old.replaceWith(svg(k));else el.prepend(svg(k))})};
 pasang();new MutationObserver(pasang).observe(document.querySelector('main'),{childList:true,subtree:true})})();
+</script>
+<style>
+#bbform .bbgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px}
+#bbform label{display:flex;flex-direction:column;gap:4px;font-size:14px;min-width:0}
+#bbform input{width:100%;min-width:0;box-sizing:border-box;padding:10px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+#bbform .bbrow{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+#bbform .bbrow input,#bbform .bbstep input{width:44px;flex:none;text-align:center;border:0;background:none;padding:0}
+.bbstep{display:flex;align-items:center;gap:4px;flex:none}
+.bbstep button{width:44px;height:44px;border:1px solid var(--accent);border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:22px;line-height:1}
+.bbstep button:disabled{background:none;color:var(--muted);border-color:var(--line)}
+.bbkirim{display:flex;flex-direction:column;gap:10px;padding:14px 18px}
+.bbkirim button{min-height:48px;border:1px solid var(--accent);border-radius:6px;background:none;color:var(--ink);font:inherit}
+.bbkirim #bbwa{background:var(--accent);color:var(--accent-ink);font-weight:650}
+</style>
+<script>
+(()=>{
+Object.assign(D,{"Jumlah orang":["Number of guests","人数","Número de pessoas","Nombre de personnes","عدد الأشخاص"],"Tanggal ambil":["Pickup date","取餐日期","Data de retirada","Date de retrait","تاريخ الاستلام"],"Jam ambil":["Pickup time","取餐时间","Hora de retirada","Heure de retrait","وقت الاستلام"],"Menu Indonesia":["Indonesian menu","印尼菜单","Menu indonésio","Menu indonésien","قائمة إندونيسية"],"Menu Western":["Western menu","西式菜单","Menu ocidental","Menu occidental","قائمة غربية"],"1 orang hanya bisa memilih 1 menu. Maksimal 5 orang per pesanan.":["Each guest may choose 1 menu. Maximum 5 guests per order.","每位客人限选1份餐。每单最多5人。","Cada pessoa escolhe 1 menu. Máximo de 5 pessoas por pedido.","Chaque personne choisit 1 menu. Maximum 5 personnes par commande.","لكل شخص وجبة واحدة. الحد الأقصى 5 أشخاص لكل طلب."],"Semua menu sudah termasuk air mineral.":["All menus include mineral water.","所有菜单均含矿泉水。","Todos os menus incluem água mineral.","Tous les menus incluent de l'eau minérale.","جميع الوجبات تشمل مياه معدنية."],"Berangkat pagi dan tidak sempat sarapan di restoran? Pesan sarapan untuk dibawa.":["Leaving early and can't have breakfast at the restaurant? Order a breakfast to take away.","一早出发，来不及在餐厅用早餐？订一份外带早餐。","Vai sair cedo e não pode tomar café no restaurante? Peça para levar.","Départ matinal sans petit-déjeuner au restaurant ? Commandez-le à emporter.","ستغادر مبكرًا ولن تتمكن من الإفطار في المطعم؟ اطلب إفطارًا لأخذه معك."]});
+const M={bbid:["Nasi Ayam Goreng","Nasi Ayam Bakar","Nasi Goreng Seafood","Nasi Goreng Telor","Nasi Goreng Ayam","Nasi Goreng Sayuran","Mie Goreng Sayuran","Mie Goreng Ayam"],bbwest:["Egg Sandwich (eggs only)","Chicken Sandwich (vegetables and chicken)","Vegetarian Sandwich (pure vegetable)","Scrambled Eggs with Milk","Salad (seasonal vegetables and fruit)"]};
+const g=id=>document.getElementById(id);
+for(const k in M)M[k].forEach(n=>{const l=mk("div","bbrow"),i=mk("input");i.readOnly=true;i.setAttribute("aria-label",n);i.type="number";i.min=0;i.max=12;i.value=0;i.inputMode="numeric";i.dataset.menu=n;l.append(mk("span","",n),i);g(k).append(l)});
+const pilih=()=>[...document.querySelectorAll("#bbform [data-menu]")].filter(i=>+i.value>0);
+const semua=()=>[...document.querySelectorAll("#bbform [data-menu]")];
+const hitung=()=>{const pax=+g("bbpax").value;let n=semua().reduce((a,i)=>a+ +i.value,0);
+semua().reverse().forEach(i=>{while(n>pax&&+i.value>0){i.value=+i.value-1;n--}});
+document.querySelectorAll(".bbstep").forEach(w=>{const[min,i,plus]=w.children;min.disabled=+i.value<=+i.min;plus.disabled=i.id==="bbpax"?pax>=5:n>=pax});
+g("bbtotal").textContent="Box: "+n+" / "+pax};
+const step=i=>{const w=mk("span","bbstep");i.before(w);const t=(x,d,a)=>{const b=mk("button","",x);b.type="button";b.setAttribute("aria-label",a);b.onclick=()=>{i.value=+i.value+d;hitung()};return b};const nama=i.dataset.menu||"Jumlah orang";w.append(t("−",-1,"Kurangi "+nama),i,t("+",1,"Tambah "+nama))};
+semua().forEach(step);
+const pw=g("bbpax").parentElement,pd=mk("div");pd.style.cssText="display:flex;flex-direction:column;gap:4px;font-size:14px";pd.append(...pw.childNodes);pw.replaceWith(pd);step(g("bbpax"));
+const d=new Date();d.setDate(d.getDate()+1);const iso=x=>new Date(x-x.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+g("bbtgl").value=iso(d);g("bbtgl").min=iso(new Date());
+g("bbform").oninput=hitung;g("bbform").onsubmit=e=>e.preventDefault();hitung();
+function teks(){
+ if(!g("bbform").reportValidity())return;
+ const p=pilih(),n=p.reduce((a,i)=>a+ +i.value,0);
+ if(n!==+g("bbpax").value){hitung();g("bbtotal").textContent+=" ⚠️";g("bbtotal").scrollIntoView({block:"center"});return}
+ return["BREAKFAST BOX","Nama: "+g("bbnama").value.trim(),"Nomor kamar: "+g("bbkamar").value.trim(),"Tanggal: "+g("bbtgl").value,"Jam: "+g("bbjam").value,"Jumlah orang: "+g("bbpax").value,"",...p.map(i=>i.value+" x "+i.dataset.menu),"","Termasuk air mineral."].join("\n");
+}
+g("bbwa").onclick=()=>{const t=teks();if(t)window.open("https://wa.me/6281220201866?text="+encodeURIComponent(t),"_blank","noopener")};
+g("bbchat").onclick=()=>{const t=teks();if(!t)return;const buka=ok=>{if(ok)g("bbtotal").textContent="📋 ✓ Paste → Chat Hotel";window.bukaChatHotel&&window.bukaChatHotel()};navigator.clipboard?navigator.clipboard.writeText(t).then(()=>buka(true),()=>prompt("Chat Hotel",t)):prompt("Chat Hotel",t)};
+const b=mk("button","tile");b.type="button";b.append(mk("span","","🥡"),document.createTextNode("Breakfast Box"));b.onclick=()=>activateTab(g("tab-bfast"));g("tiles").append(b);
+node(g("bfast"));
+})();
 </script>
 </body>
 </html>
