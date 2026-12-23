@@ -195,7 +195,10 @@ main .ik{stroke:#8a5f14}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap">
 <style>
-#linkchat{flex:none;align-self:center;min-height:40px;margin:4px 0 0;padding:6px 10px;border:0;background:none;color:inherit;font-family:inherit;font-size:13px;text-decoration:underline;text-underline-offset:3px;opacity:.8;cursor:pointer}
+#linkchat{flex:none;align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;margin:8px 0 2px;padding:0 22px;border:1.5px solid #c9a24b;border-radius:999px;background:#fffaf0;color:#0f3b2f;font-family:inherit;font-size:14px;font-weight:650;cursor:pointer}
+#linkchat svg{width:19px;height:19px;flex:none;fill:none;stroke:#a8812f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#linkchat:active{background:#f4e6cc;transform:translateY(1px)}
+#linkchat:focus-visible{outline:2px solid #0f3b2f;outline-offset:2px}
 #barlive{display:none;position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:50;min-height:40px;padding:0 14px;border:1px solid #c9a24b;border-radius:999px;background:#163d2f;color:#fff;font-family:inherit;font-size:13px;cursor:pointer}
 #barlive.baru{display:block}
 </style>
@@ -226,7 +229,7 @@ main .ik{stroke:#8a5f14}
   <section class="pane" id="chat" role="tabpanel" aria-labelledby="tab-chat">
     <div class="chat-wrap"><div id="chatlog" role="log" aria-live="polite" aria-relevant="additions text"></div>
       <div class="faq" id="faq" aria-label="Daftar pertanyaan"></div>
-      <button type="button" id="linkchat">Tanpa WhatsApp? Chat di sini / lihat pesan</button>
+      <button type="button" id="linkchat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg><span>Lihat riwayat chat</span></button>
       <div class="tamu" hidden><input id="wnama" placeholder="Nama Anda" aria-label="Nama Anda" autocomplete="name"><input id="wkamar" placeholder="No. kamar" aria-label="Nomor kamar" inputmode="numeric"></div>
     </div>
   </section>
@@ -486,16 +489,16 @@ const q=id=>document.querySelector(id);
 function bukaChatHotel(){
   const t=q("#barlive");
   if(!chatSiap){
-    chatAntri=true;const l=q("#linkchat");l.textContent="Membuka chat…";
+    chatAntri=true;const l=q("#linkchat span");l.textContent="Membuka chat…";
     setTimeout(()=>{if(!chatSiap){chatAntri=false;l.textContent="Chat belum termuat. Periksa internet, lalu ketuk lagi."}},10000);return}
   if(t)t.classList.remove("baru");
   try{Tawk_API.showWidget();Tawk_API.maximize()}catch(e){}
 }
 window.bukaChatHotel=bukaChatHotel;
-if(typeof D!=="undefined")Object.assign(D,{"Tanpa WhatsApp? Chat di sini / lihat pesan":["No WhatsApp? Chat here / view messages","没有 WhatsApp？在此聊天 / 查看消息","Sem WhatsApp? Converse aqui / ver mensagens","Pas de WhatsApp ? Discutez ici / voir les messages","لا تملك واتساب؟ دردش هنا / اعرض الرسائل"],"Chat belum termuat. Periksa internet, lalu ketuk lagi.":["Chat has not loaded. Check your internet and tap again.","聊天未加载，请检查网络后再点一次。","O chat não carregou. Verifique a internet e toque novamente.","Le chat n'a pas chargé. Vérifiez la connexion et réessayez.","لم يتم تحميل الدردشة. تحقق من الإنترنت واضغط مرة أخرى."],"Balasan baru":["New reply","新回复","Nova resposta","Nouvelle réponse","رد جديد"],"Membuka chat…":["Opening chat…","正在打开聊天…","Abrindo o chat…","Ouverture du chat…","جارٍ فتح الدردشة…"]});
+if(typeof D!=="undefined")Object.assign(D,{"Lihat riwayat chat":["View chat history","查看聊天记录","Ver histórico do chat","Voir l'historique du chat","عرض سجل الدردشة"],"Chat belum termuat. Periksa internet, lalu ketuk lagi.":["Chat has not loaded. Check your internet and tap again.","聊天未加载，请检查网络后再点一次。","O chat não carregou. Verifique a internet e toque novamente.","Le chat n'a pas chargé. Vérifiez la connexion et réessayez.","لم يتم تحميل الدردشة. تحقق من الإنترنت واضغط مرة أخرى."],"Balasan baru":["New reply","新回复","Nova resposta","Nouvelle réponse","رد جديد"],"Membuka chat…":["Opening chat…","正在打开聊天…","Abrindo o chat…","Ouverture du chat…","جارٍ فتح الدردشة…"]});
 const fab=document.createElement("button");fab.type="button";fab.id="barlive";fab.textContent="Balasan baru";
 fab.onclick=bukaChatHotel;document.body.appendChild(fab);
-const tautan=q("#linkchat"),label=tautan.textContent;tautan.onclick=bukaChatHotel;
+const tautan=q("#linkchat span"),label=tautan.textContent;q("#linkchat").onclick=bukaChatHotel;
 const muat=Tawk_API.onLoad;Tawk_API.onLoad=function(){muat();tautan.textContent=label};
 const tombol=q("#fchat");if(!tombol)return;
 tombol.onclick=()=>{
