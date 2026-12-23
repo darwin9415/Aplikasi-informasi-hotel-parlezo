@@ -201,6 +201,46 @@ main .ik{stroke:#8a5f14}
 #linkchat:focus-visible{outline:2px solid #0f3b2f;outline-offset:2px}
 #barlive{display:none;position:fixed;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:50;min-height:40px;padding:0 14px;border:1px solid #c9a24b;border-radius:999px;background:#163d2f;color:#fff;font-family:inherit;font-size:13px;cursor:pointer}
 #barlive.baru{display:block}
+
+/* Menu beranda */
+.tiles{isolation:isolate;overflow:hidden;background:#d9c9b4}
+.tiles:before{content:"";position:absolute;inset:-24px;z-index:-1;background:var(--foto) center/cover;filter:blur(16px)}
+.tiles:after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(251,246,238,.55)}
+.tile{background:rgba(253,248,238,.82);border:1px solid rgba(211,173,106,.55);box-shadow:none;min-height:100px}
+.grid .tile:last-child{grid-column:1/-1;flex-direction:row;gap:14px;min-height:62px}
+.tiles .note{margin:10px 0 0;padding:0 6px;border:0;background:none;font-size:10px;line-height:1.3;color:#1f2d29;text-shadow:0 0 6px #fbf6ee}
+
+/* Subjudul header di HP */
+@media(max-width:520px){header p{font-size:8px;letter-spacing:.02em}}
+
+/* Desktop & tablet lebar */
+@media(min-width:960px){
+.pane{padding:24px max(32px,calc((100% - 1280px)/2))}
+#home.on{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:minmax(min-content,1fr);padding:0}
+.hero{min-height:0;padding:40px 48px}.hero h2{font-size:52px}.hero p{font-size:18px}
+.tiles{display:flex;flex-direction:column;margin:0;padding:24px 32px;border-radius:0}
+.tiles .grid{flex:1;grid-auto-rows:1fr;max-height:640px;margin-block:auto 0;gap:16px}
+.tile{font-size:17px}.tile .ico{width:48px;height:48px}.grid .tile:last-child{font-size:18px}
+.tiles .note{font-size:12px;margin:12px 0 auto}
+#info.on,#bantu.on,#kon.on{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start;align-content:start}
+#info>*,#bantu>*,#kon>*{margin:0;min-width:0}
+#kon:before{grid-column:1/-1;height:260px;margin:0;border-radius:20px}#kon>.actions{grid-column:1/-1}
+#kam .room-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+#fas .fgrid{grid-template-columns:repeat(4,minmax(0,1fr))}#fas .fgrid .ftile:last-child:nth-child(odd){grid-column:auto}#fas .ftile{padding:28px 18px}
+#chat .chat-wrap{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:minmax(0,1fr) auto auto;column-gap:24px;min-height:0}
+#chat #chatlog{grid-column:1;grid-row:1/-1}#chat .faq{grid-column:2;grid-row:1;max-height:none;border:0;align-content:flex-start}#chat #linkchat{grid-column:2;grid-row:2}#chat .tamu{grid-column:2;grid-row:3}
+#bfast.on{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px;align-items:start;align-content:start}
+#bbform{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}#bbform>*{grid-column:1/-1;margin:0}#bbform>.card:not(.bbgrid){grid-column:auto}
+}
+@media(min-width:960px){
+main .pane{font-size:17px}
+#info.on,#bantu.on{grid-template-rows:minmax(min-content,1fr);align-items:stretch}
+#info>*,#bantu>*{display:flex;flex-direction:column;justify-content:space-evenly}
+#info .acc,#info .acc summary{min-height:64px}
+#fas.on{display:flex;flex-direction:column}#fas>*{flex:none}#fas>.fgrid{flex:1;grid-auto-rows:minmax(min-content,1fr)}
+#fas .ftile{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px}#fas .ftile small{font-size:15px}#fas .ftile .ik{width:48px;height:48px}
+}
+@media(min-width:960px){#fas .fgrid .ftile:last-child:nth-child(4n+3){grid-column:span 2}}
 </style>
 </head>
 <body>
@@ -354,7 +394,7 @@ function activateTab(button,focus){tabs.forEach(b=>{const active=b===button;b.se
 tabs.forEach((b,i)=>{b.onclick=()=>activateTab(b,false);b.addEventListener("keydown",e=>{if(!["ArrowRight","ArrowLeft","Home","End"].includes(e.key))return;e.preventDefault();const visible=tabs.filter(x=>!x.hidden);let n=visible.indexOf(b);if(e.key==="ArrowRight")n=(n+1)%visible.length;if(e.key==="ArrowLeft")n=(n-1+visible.length)%visible.length;if(e.key==="Home")n=0;if(e.key==="End")n=visible.length-1;activateTab(visible[n],true)})});
 document.querySelectorAll(".pane").forEach(p=>{if(!p.classList.contains("on"))p.hidden=true});tabs[0].tabIndex=0;tabs.slice(1).forEach(t=>t.tabIndex=-1);
 $("#hero").style.backgroundImage='url("'+KAMAR_FOTO[0].src+'")';$("#heroTag").textContent=H.tagline;
-[["chat", "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 3C6.500 3 2 6.800 2 11.500c0 2.300 1.100 4.400 2.900 5.900L4 21l4.300-2c1.200.4 2.400.5 3.700.5 5.500 0 10-3.600 10-8S17.500 3 12 3z\"/></svg>", "Tanya asisten"], ["info", "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M4 2h11v20h-4v-4H8v4H4zm13 7h4v13h-4zM7 5v3h2V5zm4 0v3h2V5zM7 10v3h2v-3zm4 0v3h2v-3z\"/></svg>", "Informasi hotel"], ["fas", "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M2 5h2.500v9H11V8h7a4 4 0 014 4v8h-2.500v-3h-15v3H2zm6 3.500a2.500 2.500 0 110 5 2.500 2.500 0 010-5z\"/></svg>", "Kamar & fasilitas"], ["bantu", "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a2 2 0 012 2c3 1 4 3.500 4 7v5l2 2v1H4v-1l2-2v-5c0-3.500 1-6 4-7a2 2 0 012-2zm-2 18h4a2 2 0 01-4 0z\"/></svg>", "Layanan tamu"], ["kon", "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M6 2l4 1 1 5-2.500 2a14 14 0 005.500 5.500l2-2.500 5 1 1 4-3 3C10 22 2 13 3 5z\"/></svg>", "Kontak kami"], ["kam", "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M6 2h3v2h6V2h3v2h3v18H3V4h3zm-.5 8v9.500h13V10zM8 12h3v3H8zm5 0h3v3h-3z\"/></svg>", "Pesan kamar"], ["staf", "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M4 2h11v20h-4v-4H8v4H4zm13 7h4v13h-4zM7 5v3h2V5zm4 0v3h2V5zM7 10v3h2v-3zm4 0v3h2v-3z\"/></svg>", "Staf"]].forEach(([t,i,l])=>{const b=mk("button","tile");b.type="button";b.dataset.go=t;if(t==="staf"){b.id="tile-staf";b.hidden=true}b.innerHTML=i;b.append(document.createTextNode(l));$("#tiles").appendChild(b)});
+[["chat", "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 3C6.500 3 2 6.800 2 11.500c0 2.300 1.100 4.400 2.900 5.900L4 21l4.300-2c1.200.4 2.400.5 3.700.5 5.500 0 10-3.600 10-8S17.500 3 12 3z\"/></svg>", "Tanya asisten"], ["info", "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M4 2h11v20h-4v-4H8v4H4zm13 7h4v13h-4zM7 5v3h2V5zm4 0v3h2V5zM7 10v3h2v-3zm4 0v3h2v-3z\"/></svg>", "Informasi hotel"], ["fas", "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M2 5h2.500v9H11V8h7a4 4 0 014 4v8h-2.500v-3h-15v3H2zm6 3.500a2.500 2.500 0 110 5 2.500 2.500 0 010-5z\"/></svg>", "Kamar & fasilitas"], ["bantu", "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M12 2a2 2 0 012 2c3 1 4 3.500 4 7v5l2 2v1H4v-1l2-2v-5c0-3.500 1-6 4-7a2 2 0 012-2zm-2 18h4a2 2 0 01-4 0z\"/></svg>", "Layanan tamu"], ["kon", "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M6 2l4 1 1 5-2.500 2a14 14 0 005.500 5.500l2-2.500 5 1 1 4-3 3C10 22 2 13 3 5z\"/></svg>", "Kontak kami"], ["pindah", "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M6 2h3v2h6V2h3v2h3v18H3V4h3zm-.5 8v9.500h13V10zM8 12h3v3H8zm5 0h3v3h-3z\"/></svg>", "Pindah kamar"], ["staf", "<svg class=\"ico\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M4 2h11v20h-4v-4H8v4H4zm13 7h4v13h-4zM7 5v3h2V5zm4 0v3h2V5zM7 10v3h2v-3zm4 0v3h2v-3z\"/></svg>", "Staf"]].forEach(([t,i,l])=>{const b=mk("button","tile");b.type="button";b.dataset.go=t;if(t==="staf"){b.id="tile-staf";b.hidden=true}b.innerHTML=i;b.append(document.createTextNode(l));$("#tiles").appendChild(b)});
 document.documentElement.style.setProperty("--foto",'url("'+KAMAR_FOTO[0].src+'")');
 (()=>{const w=H.kontak.find(r=>r[0]==="Situs resmi"),box=mk("div","about");const lg=mk("img");lg.src=$("#splash img").src;lg.alt=H.nama;box.append(lg,mk("p","",H.tagline));if(w)box.append(mk("p","",w[1]));box.append(mk("p","moto","Stay Relax, Feel The Beauty of Labuan Bajo"));$("#tentang").append(box)})();
 function buildFas(){const ic=[[/restoran|nakka/i,"🍽️"],[/room service/i,"🛎️"],[/laundry/i,"🧺"],[/antar-jemput/i,"🚐"],[/layanan tambahan|concierge/i,"🤵"],[/rapat/i,"🏢"],[/keamanan/i,"🛡️"]],g=mk("div","fgrid");H.fasilitas.forEach(([n,d])=>{const t=mk("div","ftile");t.append(mk("span","",(ic.find(x=>x[0].test(n))||[0,"✨"])[1]),mk("b","",n),mk("small","",d));g.appendChild(t)});$("#fas").replaceChildren(mk("h2","sect","Fasilitas & layanan"),g)}
@@ -363,7 +403,7 @@ const show=t=>(tabs.find(b=>b.dataset.t===t)||tabs[0]).click();
 const go=t=>{if(t==="home"){if(history.state&&history.state.t&&history.state.t!=="home"){history.back();return}show("home");return}try{if(cur==="home")history.pushState({t},"");else history.replaceState({t},"")}catch(e){}show(t)};
 try{history.replaceState({t:"home"},"")}catch(e){}
 addEventListener("popstate",e=>show((e.state&&e.state.t)||"home"));
-$("#back").onclick=()=>go("home");document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+$("#back").onclick=()=>go("home");document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));document.querySelector('[data-go="pindah"]').onclick=()=>bukaForm("","Pindah kamar");
 $("#lang").addEventListener("change",()=>setTimeout(()=>navUI(document.querySelector(".pane.on").id),0));navUI("home");
 
 // Tanya AI di Claude Artifact jika tersedia; di file mandiri, jawab memakai data lokal saja.
